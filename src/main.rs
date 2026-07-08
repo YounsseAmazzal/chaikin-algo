@@ -60,3 +60,143 @@ async fn main() {
         next_frame().await;
     }
 }
+
+
+
+
+/* ---------- unit tests ---------- */
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use macroquad::prelude::*;
+
+    fn p(x: f32, y: f32) -> Vec2 {
+        Vec2::new(x, y)
+    }
+
+    #[test]
+    fn empty_input_returns_empty() {
+        let pts = vec![];
+
+        let result = chaikin(&pts, 1);
+
+        assert!(result.is_empty());
+    }
+
+    #[test]
+    fn one_point_returns_same_point() {
+        let pts = vec![p(10.0, 20.0)];
+
+        let result = chaikin(&pts, 1);
+
+        assert_eq!(result.len(), 1);
+        assert_eq!(result[0], p(10.0, 20.0));
+    }
+
+    #[test]
+    fn two_points_generate_four_points() {
+        let pts = vec![p(0.0, 0.0), p(100.0, 0.0)];
+
+        let result = chaikin(&pts, 1);
+
+        assert_eq!(result.len(), 4);
+    }
+
+    #[test]
+    fn three_points_generate_six_points() {
+        let pts = vec![
+            p(0.0, 0.0),
+            p(100.0, 0.0),
+            p(100.0, 100.0),
+        ];
+
+        let result = chaikin(&pts, 1);
+
+        assert_eq!(result.len(), 6);
+    }
+
+    #[test]
+    fn first_point_is_preserved() {
+        let pts = vec![
+            p(0.0, 0.0),
+            p(50.0, 50.0),
+            p(100.0, 0.0),
+        ];
+
+        let result = chaikin(&pts, 1);
+
+        assert_eq!(result.first(), Some(&pts[0]));
+    }
+
+    #[test]
+    fn last_point_is_preserved() {
+        let pts = vec![
+            p(0.0, 0.0),
+            p(50.0, 50.0),
+            p(100.0, 0.0),
+        ];
+
+        let result = chaikin(&pts, 1);
+
+        assert_eq!(result.last(), Some(&pts[2]));
+    }
+
+    #[test]
+    fn horizontal_line_coordinates() {
+        let pts = vec![
+            p(0.0, 0.0),
+            p(100.0, 0.0),
+        ];
+
+        let result = chaikin(&pts, 1);
+
+        assert_eq!(result[1], p(25.0, 0.0));
+        assert_eq!(result[2], p(75.0, 0.0));
+    }
+
+    #[test]
+    fn vertical_line_coordinates() {
+        let pts = vec![
+            p(0.0, 0.0),
+            p(0.0, 100.0),
+        ];
+
+        let result = chaikin(&pts, 1);
+
+        assert_eq!(result[1], p(0.0, 25.0));
+        assert_eq!(result[2], p(0.0, 75.0));
+    }
+
+    #[test]
+    fn multiple_iterations_do_not_return_empty() {
+        let pts = vec![
+            p(0.0, 0.0),
+            p(100.0, 0.0),
+            p(100.0, 100.0),
+            p(0.0, 100.0),
+        ];
+
+        let result = chaikin(&pts, 5);
+
+        assert!(!result.is_empty());
+    }
+
+    #[test]
+    fn all_points_remain_inside_original_bounds() {
+        let pts = vec![
+            p(0.0, 0.0),
+            p(100.0, 0.0),
+            p(100.0, 100.0),
+            p(0.0, 100.0),
+        ];
+
+        let result = chaikin(&pts, 3);
+
+        for point in result {
+            assert!(point.x >= 0.0);
+            assert!(point.x <= 100.0);
+            assert!(point.y >= 0.0);
+            assert!(point.y <= 100.0);
+        }
+    }
+}

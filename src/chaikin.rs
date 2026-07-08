@@ -2,7 +2,13 @@ use macroquad::math::Vec2;
 
 pub fn chaikin(points: &Vec<Vec2>, iterations: usize) -> Vec<Vec2> {
     let mut result = points.clone();
+    if points.is_empty() {
+            return Vec::new();
+    }
 
+    if points.len() == 1 {
+    return points.clone();
+    }
     for _ in 0..iterations {
         let mut new_points = Vec::new();
 
