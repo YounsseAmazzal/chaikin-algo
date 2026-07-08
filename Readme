@@ -1,0 +1,109 @@
+# Chaikin Curve Animation
+
+## Overview
+
+This project is a Rust implementation of **Chaikin's Algorithm** using the **Macroquad** game framework. It provides an interactive canvas where users can place control points with the mouse and visualize the curve smoothing process through a step-by-step animation.
+
+The application demonstrates how Chaikin's corner-cutting algorithm progressively transforms a polyline into a smooth curve over **7 animation steps**, after which the animation restarts automatically.
+
+---
+
+## Features
+
+* Interactive drawing of control points using the mouse.
+* Visualization of control points as small circles.
+* Step-by-step animation of Chaikin's algorithm.
+* Automatic restart after the seventh iteration.
+* Clear the canvas using the **Delete** key.
+* Exit the application using the **Escape** key.
+* Unit tests covering the Chaikin algorithm implementation.
+
+---
+
+## Controls
+
+| Key / Mouse       | Action                                           |
+| ----------------- | ------------------------------------------------ |
+| Left Mouse Button | Add a control point                              |
+| Enter             | Start the Chaikin animation                      |
+| Delete            | Clear all control points and reset the animation |
+| Escape            | Close the application                            |
+
+---
+
+## Project Structure
+
+```text
+.
+├── Cargo.lock
+├── Cargo.toml
+├── src
+│   ├── chaikin.rs    # Chaikin algorithm implementation
+│   └── main.rs       # Application entry point and rendering loop
+└── Subject.md
+```
+
+---
+
+## Chaikin Algorithm
+
+Chaikin's algorithm smooths a polyline by replacing each line segment with two new points:
+
+* **Q = 75% × P₁ + 25% × P₂**
+* **R = 25% × P₁ + 75% × P₂**
+
+Repeating this process produces a progressively smoother curve while preserving the general shape of the original control polygon.
+
+---
+
+## Unit Tests
+
+The project includes unit tests to validate the algorithm.
+
+The tests verify:
+
+* Correct handling of empty input.
+* Correct handling of a single control point.
+* Proper behavior with two control points.
+* Correct point count after one iteration.
+* Preservation of the first and last control points.
+* Correct computation of the 25% and 75% subdivision points.
+* Correct behavior after multiple iterations.
+* Generated points remain within the expected bounds.
+
+Run the tests with:
+
+```bash
+cargo test
+```
+
+---
+
+## Running the Project
+
+Clone the repository and execute:
+
+```bash
+cargo run
+```
+
+---
+
+## Dependencies
+
+* Rust
+* Macroquad
+
+---
+
+## References
+
+* Chaikin's Algorithm: https://www.cs.unc.edu/~dm/UNC/COMP258/LECTURES/Chaikins-Algorithm.pdf
+* Macroquad: https://github.com/not-fl3/macroquad
+* Demonstration video: https://youtu.be/PbB2eKnA2QI
+
+---
+
+## Author
+
+Developed as part of the Chaikin Algorithm project using Rust and Macroquad.
